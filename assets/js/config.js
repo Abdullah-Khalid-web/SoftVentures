@@ -23,7 +23,9 @@ window.SITE = {
   logo: 'assets/img/logo.png',
 
   social: {
-    linkedin: 'https://github.com/',
+    instagram: 'https://www.instagram.com/softventures.tech/',
+    facebook: 'https://www.facebook.com/profile.php?id=61597269006364',
+    linkedin: 'https://www.linkedin.com/in/softventurestech/',
     github: 'https://github.com/'
   },
 
