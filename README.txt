@@ -20,6 +20,10 @@ HOW TO ADD A NEW PAGE:
 HOW TO UPLOAD:
 - Netlify: drag & drop this whole folder (or ZIP) onto Netlify Drop.
 - cPanel: upload ZIP -> Extract in public_html -> done.
+- The quote form uses Netlify Forms. After deploying to Netlify, enable form detection
+  in the site's Forms settings, redeploy, then add an email notification for the
+  `quote-request` form and confirm the recipient address. This form will not submit
+  on cPanel hosting without a separate server-side form handler.
 - IMPORTANT: Open via http:// / Live Server, NOT by double-clicking file:// alone for header/footer fetch to work on some browsers. On Netlify/cPanel it works perfectly.
 
 EDIT EMAIL:
