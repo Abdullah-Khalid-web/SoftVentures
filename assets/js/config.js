@@ -7,9 +7,9 @@ window.SITE = {
   country: 'Pakistan',
   cities: ['Quetta', 'Karachi'],
 
-  email: 'abdullahkhalid8835@gmail.com',
-  phone: '+92 300 0000001',
-  whatsapp: '923000000001',
+  email: 'softventures.tech@gmail.com',
+  phone: '+92 3392808835',
+  whatsapp: '923392808835',
 
   description:
     'Management, Desktop, SaaS & Portfolio software + AI automation. Built in Pakistan, shipped worldwide.',

@@ -389,7 +389,7 @@
                                 value="table">
 
                             <input type="hidden" name="_captcha"
-                                value="true">
+                                value="false">
 
 
                             <!-- NAME -->
@@ -656,9 +656,8 @@
 
                     const result = await response.json();
 
-                    console.log('FormSubmit response:', result);
-
-                    if (!response.ok || result.success !== 'true') {
+                    if (!response.ok ||
+                        (result.success !== true && result.success !== 'true')) {
                         throw new Error(
                             result.message || 'Form submission failed.'
                         );
@@ -678,11 +677,24 @@
                     console.error('Form submission error:', error);
 
                     // ERROR
-                    statusBox.textContent =
-                        'Sorry, your message could not be sent. Please try again or contact us directly by email.';
-
                     statusBox.className =
                         'rounded-xl p-4 text-sm bg-red-500/10 text-red-600';
+                    statusBox.textContent =
+                        'Sorry, the online form could not send your message. You can email us directly instead: ';
+
+                    const fallbackLink = document.createElement('a');
+                    fallbackLink.href =
+                        'mailto:' + email +
+                        '?subject=' + encodeURIComponent('New SoftVentures Project Enquiry') +
+                        '&body=' + encodeURIComponent(
+                            Array.from(new FormData(form).entries())
+                                .filter(([name]) => !name.startsWith('_'))
+                                .map(([name, value]) => `${name}: ${value}`)
+                                .join('\n')
+                        );
+                    fallbackLink.textContent = email;
+                    fallbackLink.className = 'underline font-semibold';
+                    statusBox.appendChild(fallbackLink);
 
                 } finally {
 

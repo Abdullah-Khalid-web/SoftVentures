@@ -168,6 +168,46 @@
         const projects = [
 
             {
+                id: "salon-receptionist",
+                type: "agent",
+                status: "delivered",
+                title: "Salon Desk — AI Receptionist",
+                industry: "Salon · Beauty",
+                year: "2026",
+                category: "AI receptionist",
+
+                image: "assets/img/dashboards/salon-desk-960.webp",
+                alt: "Salon Desk booking page showing the Karachi studio’s service menu, opening hours and AI reception chat",
+                previewLabel: "Product screenshot",
+                links: [
+                    { label: "Use the bot", url: "https://salon-desk-tau.vercel.app/book/salon-demo" },
+                    { label: "Dashboard", url: "https://salon-desk-tau.vercel.app/admin" }
+                ],
+
+                summary:
+                    "Clients can ask about services, check prices and book a visit. Salon staff manage appointments and stylist schedules from their dashboard.",
+
+                problem:
+                    "Salon teams often spend time answering repeated messages, checking appointment availability and coordinating bookings while also serving customers.",
+
+                solution:
+                    "Salon Desk brings the service menu, opening hours and booking form into one reception page. Clients can chat with the receptionist in English, Urdu or Roman Urdu.",
+
+                features: [
+                    "AI chat and voice reception",
+                    "Service prices and appointment durations",
+                    "Online booking and appointment management",
+                    "Staff dashboard for appointments and schedules"
+                ],
+
+                stack: [
+                    "Next.js",
+                    "FastAPI",
+                    "PostgreSQL"
+                ]
+            },
+
+            {
                 id: "ar-cosmetics",
                 type: "system",
                 status: "delivered",
@@ -374,44 +414,6 @@
             },
 
             /* SALON AI AGENT CONCEPTS */
-
-            {
-                id: "salon-receptionist",
-                type: "agent",
-                status: "concept",
-                title: "Salon AI Receptionist & Booking Agent",
-                industry: "Salon · Beauty",
-                year: "Concept",
-                category: "AI agent concept",
-
-                image: "assets/img/dashboards/salon-960.webp",
-
-                alt: "Illustrative preview: Salon workspace with appointments, staff schedules and client reminders",
-
-                summary:
-                    "A virtual receptionist concept that answers service questions, checks stylist availability and handles appointment requests.",
-
-                problem:
-                    "Salon teams often spend time answering repeated messages, checking appointment availability and coordinating bookings while also serving customers.",
-
-                solution:
-                    "A proposed AI receptionist that can answer common questions, collect booking details and coordinate with a salon's appointment calendar.",
-
-                features: [
-                    "Service and price enquiries",
-                    "Stylist availability checking",
-                    "Appointment booking requests",
-                    "Rescheduling requests",
-                    "Cancellation requests",
-                    "Human handover for special cases"
-                ],
-
-                stack: [
-                    "Agentic AI",
-                    "Calendar integration",
-                    "Messaging automation"
-                ]
-            },
 
             {
                 id: "salon-followup",
@@ -637,6 +639,15 @@
             return [480, 960, 1440].map(width => `${escapeHTML(base)}-${width}.webp ${width}w`).join(', ');
         }
 
+        function projectLinks(project) {
+            if (!project.links) return "";
+            return `<div class="work-project-links">
+                ${project.links.map(link => `
+                    <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)}</a>
+                `).join("")}
+            </div>`;
+        }
+
         function renderProjects(category = "all") {
 
             const filtered = projects.filter(project =>
@@ -679,7 +690,7 @@
                                 ${project.status === "concept" ? "Concept showcase" : escapeHTML(project.category)}
                             </span>
 
-                            <span class="work-preview-label">Illustrative preview</span>
+                            <span class="work-preview-label">${escapeHTML(project.previewLabel || "Illustrative preview")}</span>
 
                         </div>
 
@@ -709,6 +720,8 @@
                         </div>
 
                     </a>
+
+                    ${projectLinks(project)}
 
                 </article>
 
@@ -783,6 +796,8 @@
                                 ${conceptNotice}
 
                             </div>
+
+                            ${projectLinks(project)}
 
                         </div>
 
